@@ -27,3 +27,4 @@ docker-compose up -d
 
 - Frontend: http://localhost:8080
 - Backend: http://localhost:8000
+# TruthLens_LockedIn
