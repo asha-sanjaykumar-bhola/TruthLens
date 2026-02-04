@@ -6,7 +6,7 @@
   function createButton() {
     btn = document.createElement('button');
     btn.id = 'truthlens-inline-btn';
-    btn.textContent = 'Analyze with TruthLens';
+    btn.textContent = 'Ask TruthLens to analyze';
     Object.assign(btn.style, {
       position: 'absolute',
       zIndex: 2147483647,
