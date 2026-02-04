@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "TruthLens Quick Check",
+  "version": "0.1.0",
+  "description": "Quickly verify selected text with TruthLens and get a concise trust score and short forensic summary.",
+  "permissions": ["contextMenus", "activeTab", "scripting", "storage"],
+  "host_permissions": ["http://localhost:8000/*", "https://*/"],
+  "icons": {
+    "48": "icons/truthlens.png",
+    "128": "icons/truthlens.png"
+  },
+  "action": {
+    "default_title": "TruthLens Quick Check",
+    "default_popup": "popup/index.html",
+    "default_icon": {
+      "48": "icons/truthlens.png",
+      "128": "icons/truthlens.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/selection.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["popup/*", "icons/truthlens.png"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

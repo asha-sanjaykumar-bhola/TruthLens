@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+google-genai
+requests
+python-multipart
+python-dotenv
+redis
+beautifulsoup4
+yt-dlp

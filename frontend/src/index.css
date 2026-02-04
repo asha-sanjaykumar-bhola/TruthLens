@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* TruthLens Forensic Dashboard - Cyber Theme */
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 96%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 190 100% 45%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 217 33% 12%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 96%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 142 76% 45%;
+    --success-foreground: 222 47% 6%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 6%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 190 100% 45%;
+
+    --radius: 0.75rem;
+
+    /* Custom TruthLens tokens */
+    --cyber-blue: 190 100% 50%;
+    --cyber-blue-glow: 190 100% 60%;
+    --alert-red: 0 84% 60%;
+    --alert-red-glow: 0 84% 70%;
+    --trust-green: 142 76% 45%;
+    --neutral-amber: 38 92% 50%;
+    
+    /* Glassmorphism */
+    --glass-bg: 217 33% 12% / 0.6;
+    --glass-border: 190 100% 50% / 0.15;
+    --glass-glow: 190 100% 50% / 0.1;
+
+    /* Shadows & Glows */
+    --shadow-cyber: 0 0 40px hsl(190 100% 50% / 0.15);
+    --shadow-card: 0 8px 32px hsl(222 47% 4% / 0.5);
+    --glow-primary: 0 0 20px hsl(190 100% 50% / 0.4);
+    --glow-destructive: 0 0 20px hsl(0 84% 60% / 0.4);
+    --glow-success: 0 0 20px hsl(142 76% 45% / 0.4);
+
+    --sidebar-background: 222 47% 5%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 190 100% 45%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 217 33% 15%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-ring: 190 100% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply relative overflow-hidden rounded-xl;
+    background: hsl(var(--glass-bg));
+    border: 1px solid hsl(var(--glass-border));
+    backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--cyber-blue) / 0.05) 0%,
+      transparent 50%
+    );
+    pointer-events: none;
+  }
+
+  .glow-card {
+    @apply glass-card;
+    box-shadow: var(--shadow-card), var(--shadow-cyber);
+  }
+
+  .glow-card-success {
+    @apply glass-card;
+    box-shadow: var(--shadow-card), var(--glow-success);
+    border-color: hsl(var(--trust-green) / 0.3);
+  }
+
+  .glow-card-destructive {
+    @apply glass-card;
+    box-shadow: var(--shadow-card), var(--glow-destructive);
+    border-color: hsl(var(--alert-red) / 0.3);
+  }
+
+  .cyber-gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      135deg,
+      hsl(var(--cyber-blue)) 0%,
+      hsl(var(--cyber-blue-glow)) 100%
+    );
+  }
+
+  .terminal-window {
+    @apply font-mono text-sm;
+    background: hsl(222 47% 4% / 0.9);
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: var(--shadow-card), 0 0 20px hsl(var(--cyber-blue) / 0.3);
+    }
+    50% {
+      box-shadow: var(--shadow-card), 0 0 40px hsl(var(--cyber-blue) / 0.6);
+    }
+  }
+
+  .scan-line {
+    animation: scan-line 2s linear infinite;
+  }
+
+  @keyframes scan-line {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(100%);
+    }
+  }
+
+  .typing-cursor::after {
+    content: '▋';
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+}
